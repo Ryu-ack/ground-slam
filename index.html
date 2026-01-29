@@ -1,0 +1,401 @@
+<index.html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>古書と珈琲「時の栞」</title>
+  <style>
+    /* ====== 基本設定 ====== */
+    body {
+      margin: 0;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      background-color: #f7f4ef;
+      color: #4a3f35;
+      line-height: 1.8;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* ====== ヘッダー ====== */
+    header {
+      background: #d9cbb8;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    header h1 {
+      font-size: 28px;
+      letter-spacing: 2px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+      padding: 0;
+      margin: 0;
+    }
+
+    nav li {
+      font-size: 16px;
+    }
+
+    /* ====== ヒーローセクション ====== */
+    .hero {
+      background: url("https://t3.ftcdn.net/jpg/04/28/91/36/360_F_428913685_JWt7RgZeIqwkRD5PnAolV3jrhzj5PAGZ.jpg") center/cover no-repeat;
+      height: 70vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-text {
+      position: relative;
+      color: #fff;
+      text-align: center;
+      max-width: 700px;
+      padding: 20px;
+    }
+
+    .hero-text h2 {
+      font-size: 42px;
+      margin-bottom: 20px;
+    }
+
+    .hero-text p {
+      font-size: 18px;
+    }
+
+
+    /* ====== 共通セクション ====== */
+    section {
+      padding: 80px 10%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-title h3 {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      font-size: 16px;
+      color: #6b5e52;
+    }
+
+    /* ====== コンセプト ====== */
+    .concept {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+      align-items: center;
+    }
+
+    .concept-text p {
+      margin-bottom: 20px;
+    }
+
+    /* ====== 本の紹介 ====== */
+    .books {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 30px;
+    }
+
+    .book-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      transition: transform 0.3s;
+    }
+
+    .book-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .book-card h4 {
+      margin-top: 15px;
+      font-size: 18px;
+    }
+
+    .book-card p {
+      font-size: 14px;
+      color: #6b5e52;
+    }
+
+    /* ====== カフェメニュー ====== */
+    .menu {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .menu-item {
+      background: #fdfbf7;
+      padding: 25px;
+      border-radius: 10px;
+      border: 1px solid #e5ded3;
+    }
+
+    .menu-item h4 {
+      margin-bottom: 10px;
+    }
+
+    /* ====== ターゲット紹介 ====== */
+    .targets {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 40px;
+    }
+
+    .target {
+      background: #fff;
+      padding: 30px;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.07);
+    }
+
+    /* ====== フッター ====== */
+    footer {
+      background: #4a3f35;
+      color: #fff;
+      padding: 40px 10%;
+    }
+
+    footer p {
+      font-size: 14px;
+    }
+
+    /* ====== レスポンシブ ====== */
+    @media (max-width: 768px) {
+      .hero-text h2 {
+        font-size: 30px;
+      }
+      header {
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+   
+    #toTop {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+
+  background-color: #d9cbb8;
+  color: #4a3f35;
+  font-size: 20px;
+
+  border: none;
+  cursor: pointer;
+
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s ease;
+
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+#toTop.show {
+  opacity: 1;
+  visibility: visible;
+}
+.hero {
+  position: relative;
+  height: 70vh;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  animation: bgSlide 18s infinite;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.hero-text {
+  position: relative;
+  color: #ffffff;
+  text-align: center;
+  padding: 20px;
+}
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>古書と珈琲「時の栞」</h1>
+    <nav>
+      <ul>
+        <li><a href="#concept">コンセプト</a></li>
+        <li><a href="#books">絵本</a></li>
+        <li><a href="#menu">メニュー</a></li>
+        <li><a href="#target">ご利用シーン</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div class="hero-text">
+      <h2>再会と継承</h2>
+      <p>物語とコーヒーが出会う
+      子どもも大人も、静かに心をほどく時間を</p>
+    </div>
+  </div>
+
+  <section id="concept">
+    <div class="section-title">
+      <h3>コンセプト</h3>
+      <p>次世代に繋ぐ、本の魅力</p>
+    </div>
+    <div class="concept">
+      <div class="concept-text">
+        <p>
+          古本カフェ「時の栞」は、子ども向けの絵本を中心に、
+          世代を超えて楽しめる本を揃えたカフェです。
+        </p>
+        <p>
+          親子で並んで読む時間、仕事帰りに童心へ戻るひととき。
+          それぞれのペースで過ごせる静かな居場所を提供します。
+        </p>
+      </div>
+      <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f" alt="本棚" />
+    </div>
+  </section>
+
+  <section id="books">
+    <div class="section-title">
+      <h3>絵本コレクション</h3>
+      <p>小さな子どもから大人まで</p>
+    </div>
+    <div class="books">
+      <div class="book-card">
+        <img src="https://sakidorico.s3.amazonaws.com/wp/wp-content/uploads/2024/06/66666d5792342-750x422.jpg" />
+        <h4>やさしい物語</h4>
+        <p>初めての読み聞かせにぴったりな一冊。お子様を絵本の世界に連れて行きましょう</p>
+      </div>
+      <div class="book-card">
+        <img src="https://d2en6k6px5a3jz.cloudfront.net/magazine/wp-content/uploads/20240219152224/91AXUcFFVHL._SL1500_.jpg" />
+        <h4>想像力を育てる絵本</h4>
+        <p>ページをめくるたびに世界が広がります。様々なしかけがある本をたくさん取り扱っております</p>
+      </div>
+      <div class="book-card">
+        <img src="https://m.media-amazon.com/images/I/91OZGHUv1tL._AC_UF1000,1000_QL80_.jpg" />
+        <h4>大人のための絵本</h4>
+        <p>忙しい日常の中で、心を休める物語。　　　　　　　　　　　きっとあなたは夢中になるでしょう。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="section-title">
+      <h3>カフェメニュー</h3>
+      <p>本と一緒に楽しむやさしい味</p>
+    </div>
+    <div class="menu">
+      <div class="menu-item">
+        <h4>ハンドドリップコーヒー</h4>
+        <p>丁寧に淹れた、香り豊かな一杯。</p>
+        <img src="https://www.sonoko.co.jp/upload/save_image/52611.jpg" />
+      </div>
+      <div class="menu-item">
+        <h4>ホットミルク</h4>
+        <p>お子さまにも安心のやさしい甘さ。</p>
+         <img src="https://content.toshiba-lifestyle.com/jp/uploads/range_top_09.png" />
+      </div>
+      <div class="menu-item">
+        <h4>季節の焼き菓子</h4>
+        <p>物語のお供に、素朴なおやつを。</p>
+        <img src="https://www.royce.com/images/goods/8555_2s.jpg" />
+      </div>
+    </div>
+  </section>
+
+  <section id="target">
+    <div class="section-title">
+      <h3>ご利用シーン</h3>
+      <p>こんな方におすすめです</p>
+    </div>
+    <div class="targets">
+      <div class="target">
+        <h4>親子で</h4>
+        <p>読み聞かせをしながら、ゆったりした時間を。</p>
+      </div>
+      <div class="target">
+        <h4>サラリーマンの方</h4>
+        <p>仕事帰りに、童心を思い出すひととき。</p>
+      </div>
+      <div class="target">
+        <h4>ひとり時間</h4>
+        <p>静かに本と向き合いたい方にも。</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 古書と珈琲「時の栞」</p>
+  </footer>
+
+<button id="toTop">
+  <img src="https://www.mr-ito.jp/service/img/pro_basic10_1butter3.jpg" alt="https://www.mr-ito.jp/service/img/pro_basic10_1butter3.jpg">
+<script>
+  const toTop = document.getElementById("toTop");
+
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > 300) {
+      toTop.classList.add("show");
+    } else {
+      toTop.classList.remove("show");
+    }
+  });
+
+  toTop.addEventListener("click", () => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  });
+  </script>
+
+</body>
+</html>
